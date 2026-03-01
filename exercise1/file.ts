@@ -1,7 +1,7 @@
-export class File {
-    constructor(public name: string, public size: number) { }
+export class File implements FileSystemItem {
+    constructor(public name: string, public size: number) {}
 
-    displayInfo() {
-        console.log(`Datei: ${this.name} (${this.size}kb)`);
+    displayInfo(indentation: string): void {
+        console.log(`${indentation}📄 Datei: ${this.name} (${this.size}kb)`);
     }
 }

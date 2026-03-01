@@ -1,3 +1,4 @@
+import { PlaylistIterator } from "./playlistIterator";
 import { Song } from "./song";
 
 
@@ -8,5 +9,9 @@ export class Playlist {
 
     addSong(song: Song) {
         this.songs.push(song);
+    }
+
+    createIterator(): IIterator<Song> {
+        return new PlaylistIterator(this.songs);
     }
 }

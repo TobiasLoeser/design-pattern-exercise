@@ -5,9 +5,12 @@ const myPlaylist = new Playlist();
 myPlaylist.addSong(new Song("Stayin' Alive", "Bee Gees"));
 myPlaylist.addSong(new Song("September", "Earth, Wind & Fire"));
 
-// Wichtig: Songs ist ein Array
+const iterator = myPlaylist.createIterator();
+
 console.log("Spiele Playlist ab:");
-for (let i = 0; i < myPlaylist.songs.length; i++) {
-    const song = myPlaylist.songs[i];
-    console.log(`🎶 Jetzt läuft: ${song.title} von ${song.artist}`);
+while (!iterator.isDone()) {
+    const song = iterator.next();
+    if (song) {
+        console.log(`🎶 Jetzt läuft: ${song.title} von ${song.artist}`);
+    }
 }

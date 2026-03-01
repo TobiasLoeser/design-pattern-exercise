@@ -1,15 +1,13 @@
-import { InventoryService } from './inventoryService';
-import { EmailService } from './emailService';
-
 export class OrderService {
-    private emailService = new EmailService();
-    private inventoryService = new InventoryService();
+    private observers: IOrderObserver[] = [];
+
+    // Methode zum Registrieren neuer Interessenten
+    public addObserver(observer: IOrderObserver) {
+        this.observers.push(observer);
+    }
 
     createOrder(id: number) {
         console.log(`--- Neue Bestellung #${id} wird verarbeitet ---`);
-
-        this.emailService.sendConfirmation(id);
-        this.inventoryService.updateStock(id);
-        // ... weitere Services aufrufen, wenn Sie ergänzt werden :(
+        this.observers.forEach(observer => observer.update(id));
     }
 }
